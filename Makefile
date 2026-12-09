@@ -8,5 +8,5 @@ ci:
 ci-macos:
 	swift test
 	Scripts/build-app.sh
-	lipo -verify_arch arm64 dist/RouteMenu.app/Contents/MacOS/RouteMenu
-	lipo -verify_arch x86_64 dist/RouteMenu.app/Contents/MacOS/RouteMenu
+	lipo dist/RouteMenu.app/Contents/MacOS/RouteMenu -verify_arch arm64
+	lipo dist/RouteMenu.app/Contents/MacOS/RouteMenu -verify_arch x86_64

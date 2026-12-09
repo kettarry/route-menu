@@ -21,16 +21,12 @@ mkdir "$app/Contents/Frameworks"
 ditto "$sdk/Sparkle.framework" "$app/Contents/Frameworks/Sparkle.framework"
 install -m 644 "$sdk/LICENSE" "$resources/Sparkle-LICENSE"
 
-for arch in arm64 x86_64; do
-    triple="$arch-apple-macosx13.0"
-    args=(-c release --triple "$triple")
-    swift build "${args[@]}" --product RouteMenu -Xswiftc -DRELEASE_UPDATER \
-        -Xswiftc -F -Xswiftc "$sdk" -Xlinker -F -Xlinker "$sdk" \
-        -Xlinker -rpath -Xlinker @executable_path/../Frameworks
-    bin_dir=$(swift build "${args[@]}" --show-bin-path)
-    cp "$bin_dir/RouteMenu" "$stage/RouteMenu-$arch"
-done
-lipo -create "$stage/RouteMenu-arm64" "$stage/RouteMenu-x86_64" -output "$app/Contents/MacOS/RouteMenu"
+args=(-c release --triple arm64-apple-macosx13.0)
+swift build "${args[@]}" --product RouteMenu -Xswiftc -DRELEASE_UPDATER \
+    -Xswiftc -F -Xswiftc "$sdk" -Xlinker -F -Xlinker "$sdk" \
+    -Xlinker -rpath -Xlinker @executable_path/../Frameworks
+bin_dir=$(swift build "${args[@]}" --show-bin-path)
+install -m 755 "$bin_dir/RouteMenu" "$app/Contents/MacOS/RouteMenu"
 # Remove the linker's local object paths before signing the distributed executable.
 strip -S "$app/Contents/MacOS/RouteMenu"
 install -m 644 Packaging/Info.plist "$app/Contents/Info.plist"

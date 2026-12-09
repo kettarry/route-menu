@@ -4,9 +4,11 @@ ci:
 	@for script in Scripts/*.sh; do bash -n "$$script" || exit 1; done
 	@for script in Sources/RouteMenu/Resources/*.sh; do sh -n "$$script" || exit 1; done
 
-.PHONY: ci-macos
-ci-macos:
-	swift test
+# Use 'make check-macos TEST_COMMAND="swift test"' with full Xcode.
+TEST_COMMAND ?= Scripts/test-clt.sh
+.PHONY: check-macos
+check-macos:
+	$(TEST_COMMAND)
 	Scripts/build-app.sh
-	lipo dist/RouteMenu.app/Contents/MacOS/RouteMenu -verify_arch arm64
-	lipo dist/RouteMenu.app/Contents/MacOS/RouteMenu -verify_arch x86_64
+	test "$$(lipo -archs dist/RouteMenu.app/Contents/MacOS/RouteMenu)" = arm64
+	codesign --verify --deep --strict dist/RouteMenu.app

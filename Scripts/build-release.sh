@@ -16,7 +16,7 @@ build=$(plutil -extract CFBundleVersion raw "$info")
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $build =~ ^[0-9]+$ ]]
 assets="$stage/assets"
 mkdir "$assets"
-archive="RouteMenu-$version-universal.zip"
+archive="RouteMenu-$version-arm64.zip"
 prefix="https://github.com/kettarry/route-menu/releases/download/v$version/"
 ditto -c -k --sequesterRsrc --keepParent dist/RouteMenu.app "$assets/$archive"
 feed="$assets/appcast.xml"
@@ -25,6 +25,10 @@ feed="$assets/appcast.xml"
 signature=$(xmllint --xpath 'string(/rss/channel/item/enclosure/@*[local-name()="edSignature"])' "$feed")
 [[ $(xmllint --xpath 'string(/rss/channel/item/enclosure/@url)' "$feed") == "$prefix$archive" ]]
 [[ $(xmllint --xpath 'string(/rss/channel/item/*[local-name()="version"])' "$feed") == "$build" ]]
+[[ $(xmllint --xpath 'string(/rss/channel/item/*[local-name()="hardwareRequirements"])' "$feed") == arm64 ]] || {
+    echo "Expected arm64 hardware requirement in appcast.xml" >&2
+    exit 1
+}
 "$bin/sign_update" --account "$account" --verify "$assets/$archive" "$signature"
 mkdir -p dist/releases
 xcrun swift Scripts/install-build.swift "$assets" "dist/releases/v$version"

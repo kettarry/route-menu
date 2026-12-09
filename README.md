@@ -6,13 +6,13 @@
 
 RouteMenu управляет доменными списками kvas и nfqws на роутере с Entware через SSH. Введите ссылку, чтобы узнать, какие правила уже действуют для домена. Можно добавить отдельный домен или набор доменов сервиса. Перед записью RouteMenu показывает изменения и сохраняет резервную копию затронутых файлов на роутере.
 
-**[Скачать RouteMenu для macOS](https://github.com/kettarry/route-menu/releases/latest)** · Intel и Apple Silicon · macOS 13 или новее
+**[Скачать RouteMenu для macOS](https://github.com/kettarry/route-menu/releases/latest)** · Apple Silicon · macOS 13 или новее
 
 ![Главное окно RouteMenu с показателями роутера, состоянием служб и полем проверки ссылки](docs/screenshots/dashboard.png)
 
 ## Установка и первое подключение
 
-1. Скачайте архив `RouteMenu-<версия>-universal.zip` из последнего выпуска, распакуйте и перенесите `RouteMenu.app` в папку «Программы». Сборка подписана ad hoc и не прошла нотариализацию Apple. Если macOS блокирует первый запуск, сверьтесь с [инструкцией Apple](https://support.apple.com/ru-ru/102445).
+1. Скачайте ZIP-архив RouteMenu из последнего выпуска, распакуйте и перенесите `RouteMenu.app` в папку «Программы». Сборка подписана ad hoc и не прошла нотариализацию Apple. Если macOS блокирует первый запуск, сверьтесь с [инструкцией Apple](https://support.apple.com/ru-ru/102445).
 2. Проверьте вход на роутер через SSH в Терминале и сверьте отпечаток ключа хоста.
 3. Откройте RouteMenu, укажите хост или SSH-псевдоним и нажмите «Найти службы и файлы по SSH». Проверьте найденные пути и выберите «Сохранить и подключиться».
 
@@ -32,7 +32,7 @@ RouteMenu управляет доменными списками kvas и nfqws �
 
 ## Сборка и тесты
 
-На Mac с Xcode 15 или новее либо соответствующими Command Line Tools выполните:
+На Mac с Apple Silicon и Xcode 15 или новее либо соответствующими Command Line Tools выполните:
 
 ```sh
 git clone https://github.com/kettarry/route-menu.git
@@ -41,6 +41,6 @@ Scripts/build-app.sh
 open dist/RouteMenu.app
 ```
 
-Скрипт загружает Sparkle, проверяет SHA-256 и собирает универсальное приложение. Для тестов с Xcode выполните `swift test`, с Command Line Tools — `Scripts/test-clt.sh`. Тесты операций записи и восстановления используют временные файлы и имитацию служб.
+Скрипт загружает Sparkle, проверяет SHA-256 и собирает приложение для arm64. Для локальной проверки тестов, сборки и подписи с Command Line Tools выполните `make check-macos`, с полным Xcode — `make check-macos TEST_COMMAND="swift test"`. На GitHub общий CI проверяет workflows, историю на наличие секретов и синтаксис shell-скриптов. Тесты операций записи и восстановления используют временные файлы и имитацию служб.
 
 [Подготовка выпуска](docs/releasing.md) · [История версий](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/kettarry/route-menu/issues)
